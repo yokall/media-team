@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Team Guide</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f3ee;
+      --parchment: #ede6d9;
+      --ink: #1e1a16;
+      --ink-soft: #4a4035;
+      --gold: #b8892a;
+      --gold-light: #d4aa52;
+      --red: #c0392b;
+      --green: #2c7a4b;
+      --rule: #c8bfae;
+      --section-bg: #ffffff;
+      --warning-bg: #fdf5e8;
+      --warning-border: #d4aa52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 400;
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 0 0 60px 0;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 48px 24px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 28px,
+          rgba(255, 255, 255, 0.03) 28px,
+          rgba(255, 255, 255, 0.03) 29px);
+    }
+
+    header .rule-top {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 20px;
+    }
+
+    header h1 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      position: relative;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #a89e8e;
+      font-size: 0.9rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    header .rule-bottom {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 18px auto 0;
+    }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--parchment);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 0;
+    }
+
+    /* ── Alert box (top of page) ── */
+    .alert-box {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-left: 5px solid var(--gold);
+      border-radius: 4px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .alert-box h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .alert-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .alert-box ul li {
+      padding: 3px 0 3px 20px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .alert-box ul li::before {
+      content: '⚠';
+      position: absolute;
+      left: 0;
+      font-size: 0.75rem;
+      top: 5px;
+      color: var(--gold);
+    }
+
+    /* ── Section cards ── */
+    .section-card {
+      background: var(--section-bg);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-header {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header .icon {
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+
+    .section-header h2 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .section-body {
+      padding: 20px 22px;
+    }
+
+    /* ── Steps ── */
+    ol.steps {
+      list-style: none;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f0ebe3;
+      align-items: flex-start;
+    }
+
+    ol.steps li:last-child {
+      border-bottom: none;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    ol.steps li span {
+      font-size: 0.97rem;
+      color: var(--ink-soft);
+    }
+
+    /* ── Sub-steps (if/else blocks) ── */
+    .substep-block {
+      background: #f7f4ef;
+      border-left: 3px solid var(--rule);
+      border-radius: 0 4px 4px 0;
+      margin: 10px 0 4px 36px;
+      padding: 10px 14px;
+    }
+
+    .substep-block .substep-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .substep-block ol.steps li::before {
+      background: #a09080;
+    }
+
+    /* ── Tip / note ── */
+    .tip {
+      background: #eef7f2;
+      border-left: 3px solid var(--green);
+      border-radius: 0 4px 4px 0;
+      padding: 10px 14px;
+      margin: 12px 0 4px;
+      font-size: 0.9rem;
+      color: #2c5a3e;
+    }
+
+    .tip strong {
+      font-weight: 700;
+    }
+
+    /* ── Image placeholder ── */
+    .img-placeholder {
+      border: 2px dashed var(--rule);
+      border-radius: 6px;
+      background: #faf8f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px 20px;
+      margin: 14px 0 4px;
+      color: #a09080;
+      font-size: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .img-placeholder .ph-icon {
+      font-size: 2rem;
+      opacity: 0.5;
+    }
+
+    .img-placeholder p {
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .img-placeholder small {
+      color: #a09080;
+    }
+
+    /* ── Two-column for mic section ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      background: #f7f4ef;
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 14px 16px;
+    }
+
+    .mini-card h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 7px;
+    }
+
+    /* ── Badge labels ── */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-mute {
+      background: #fde8e8;
+      color: var(--red);
+    }
+
+    .badge-unmute {
+      background: #e8f7ee;
+      color: var(--green);
+    }
+
+    .badge-record {
+      background: #fde8e8;
+      color: var(--red);
+    }
+
+    /* ── Divider ── */
+    hr.divider {
+      border: none;
+      border-top: 1px solid #e8e2d8;
+      margin: 16px 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: #a09080;
+      border-top: 1px solid var(--rule);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="rule-top"></div>
+    <h1>Media Team Guide</h1>
+    <p>Sound &amp; Recording Reference</p>
+    <div class="rule-bottom"></div>
+  </header>
+
+  <nav>
+    <a href="#switching-on">Power On</a>
+    <a href="#service">Service</a>
+    <a href="#recording">Recording</a>
+    <a href="#uploading">Uploading</a>
+    <a href="#mics">Microphones</a>
+    <a href="#video">Video</a>
+    <a href="#switching-off">Power Off</a>
+  </nav>
+
+  <main>
+
+    <!-- Reminders -->
+    <div class="alert-box">
+      <h3>Always Remember</h3>
+      <ul>
+        <li>Do not adjust any sliders — all black lines should remain at 0</li>
+        <li>If a mic is too loud, reduce the red gain dial slowly</li>
+      </ul>
+    </div>
+
+    <!-- Power On -->
+    <div class="section-card" id="switching-on">
+      <div class="section-header">
+        <span class="icon">🔌</span>
+        <h2>Power On</h2>
+      </div>
+      <div class="section-body">
+        <ol class="steps">
+          <li><span>Turn on all plugs inside the cupboard</span></li>
+          <li><span>Plug the USB into the laptop, then turn the laptop on</span></li>
+          <li><span>Turn on the monitor to see the cameras</span></li>
+        </ol>
+        <div class="img-placeholder">
+          <span class="ph-icon">📷</span>
+          <p>Add a photo here</p>
+          <small>e.g. the inside of the cupboard showing the plugs</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service flow -->
+    <div class="section-card" id="service">
+      <div class="section-header">
+        <span class="icon">🎵</span>
+        <h2>Service Order</h2>
+      </div>
+      <div class="section-body">
+
+        <h3 style="font-family:'Libre Baskerville',serif; font-size:0.95rem; margin-bottom:10px; color:var(--ink);">
+          Pre-service Music</h3>
+        <ol class="steps">
+          <li><span>Open the media player on the laptop</span></li>
+          <li><span>Play the <strong>pre-service</strong> playlist</span></li>
+          <li><span>Unmute <strong>Mic 20</strong></span></li>
+          <li><span>When the minister enters the pulpit, mute <strong>Mic 20</strong></span></li>
+          <li><span>Close the media player</span></li>
+        </ol>
+
+        <div class="substep-block">
+          <div class="substep-title">If the laptop doesn't work</div>
+          <ol class="steps">
+            <li><span>Mute <strong>Mic 20</strong></span></li>
+            <li><span>Turn on the CD player and press Play</span></li>
+            <li><span>Use the top-left red dial to set the volume to the first line</span></li>
+            <li><span>Turn the CD player off as soon as the minister enters the pulpit</span></li>
+          </ol>
+        </div>
+
+        <hr class="divider">
+
+        <h3 style="font-family:'Libre Baskerville',serif; font-size:0.95rem; margin-bottom:10px; color:var(--ink);">
+          Singing</h3>
+        <ol class="steps">
+          <li><span>Unmute <strong>Mic 10</strong> and <strong>Mic 11</strong></span></li>
+          <li><span>Mute <strong>Mic 1</strong></span></li>
+          <li><span>When singing is finished, unmute <strong>Mic 1</strong></span></li>
+          <li><span>Mute <strong>Mic 10</strong> and <strong>Mic 11</strong></span></li>
+        </ol>
+        <div class="tip"><strong>Note:</strong> Mic 1 is the minister's mic — always unmute it before the sermon.</div>
+
+        <div class="img-placeholder">
+          <span class="ph-icon">📷</span>
+          <p>Add a photo here</p>
+          <small>e.g. the mixing desk showing Mic 1, 10, and 11</small>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Recording -->
+    <div class="section-card" id="recording">
+      <div class="section-header">
+        <span class="icon">🎙</span>
+        <h2>Recording the Sermon</h2>
+      </div>
+      <div class="section-body">
+        <ol class="steps">
+          <li><span>During the offering hymn, open <strong>Audacity</strong> on the laptop</span></li>
+          <li><span>Confirm <strong>Mic 1</strong> is unmuted</span></li>
+          <li><span>After the prayer that follows the offering hymn, press <strong>Record</strong></span></li>
+          <li><span>When the sermon ends, press <strong>Stop</strong> — do this before the closing hymn begins</span>
+          </li>
+          <li><span>Go to <strong>File → Export as MP3</strong> and save the file</span></li>
+        </ol>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;">
+          <div style="flex:1; min-width:200px;">
+            <img src="images/AudacityAnnotated.png" alt="Audacity interface with Record and Stop buttons highlighted"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Audacity Interface
+            </p>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <img src="images/AudacityExport.png" alt="Exporting the sermon as an MP3 in Audacity"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Audacity Export</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Uploading -->
+    <div class="section-card" id="uploading">
+      <div class="section-header">
+        <span class="icon">☁️</span>
+        <h2>Uploading the Sermon</h2>
+      </div>
+      <div class="section-body">
+        <ol class="steps">
+          <li><span>Open the sermon audio website in <strong>Microsoft Edge</strong></span></li>
+          <li><span>Click <strong>Create Sermon</strong></span></li>
+          <li><span>Fill in the sermon title, speaker, and Bible reference</span></li>
+          <li><span>Upload the MP3 file you exported from Audacity</span></li>
+          <li><span>Once everything is filled in, click <strong>Upload Sermon</strong></span></li>
+        </ol>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;">
+          <div style="flex:1; min-width:200px;">
+            <img src="images/SermonUpload.png" alt="Sermon upload page with fields highlighted"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Sermon Upload</p>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <img src="images/MediaUpload.png" alt="Media upload page with fields highlighted"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Media Upload</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Microphones -->
+    <div class="section-card" id="mics">
+      <div class="section-header">
+        <span class="icon">🎤</span>
+        <h2>Microphones</h2>
+      </div>
+      <div class="section-body">
+        <div class="two-col">
+
+          <div class="mini-card">
+            <h3>Tie Microphone</h3>
+            <ol class="steps">
+              <li><span>Open the case and hold the power button to turn on the transmitter</span></li>
+              <li><span>Turn on the wireless receiver at the desk</span></li>
+              <li><span>Unmute <strong>Mic 17</strong></span></li>
+            </ol>
+          </div>
+
+          <div class="mini-card">
+            <h3>Wireless Handheld Mic</h3>
+            <ol class="steps">
+              <li><span>Power on by holding the switch at the bottom of the mic</span></li>
+              <li><span>Turn on the wireless receiver at the desk</span></li>
+              <li><span>Unmute <strong>Mic 16</strong></span></li>
+            </ol>
+          </div>
+
+        </div>
+        <div class="img-placeholder" style="margin-top:16px;">
+          <span class="ph-icon">📷</span>
+          <p>Add a photo here</p>
+          <small>e.g. the wireless receiver unit showing Mic 16 and 17</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video -->
+    <div class="section-card" id="video">
+      <div class="section-header">
+        <span class="icon">📽</span>
+        <h2>Playing a Video</h2>
+      </div>
+      <div class="section-body">
+
+        <h3 style="font-family:'Libre Baskerville',serif; font-size:0.95rem; margin-bottom:10px; color:var(--ink);">From
+          the Sound Desk</h3>
+        <ol class="steps">
+          <li><span>On the screen remote, press <strong>Down</strong> to lower the projector screen</span></li>
+          <li><span>On the projector remote, press <strong>Power</strong> to turn on the projector</span></li>
+          <li><span>Ensure the HDMI lead is plugged in</span></li>
+          <li><span>Select <strong>1</strong> on the video switch</span></li>
+          <li><span>Unmute <strong>STE1</strong></span></li>
+        </ol>
+
+        <div class="substep-block">
+          <div class="substep-title">If sound keeps cutting out</div>
+          <ol class="steps">
+            <li><span>Unmute <strong>Mic 20</strong></span></li>
+            <li><span>Change the sound output to <strong>USB</strong></span></li>
+            <li><span>Mute <strong>STE1</strong></span></li>
+          </ol>
+        </div>
+
+        <hr class="divider">
+
+        <h3 style="font-family:'Libre Baskerville',serif; font-size:0.95rem; margin-bottom:10px; color:var(--ink);">From
+          the Pulpit</h3>
+        <ol class="steps">
+          <li><span>On the screen remote, press <strong>Down</strong> to lower the projector screen</span></li>
+          <li><span>On the projector remote, press <strong>Power</strong> to turn on the projector</span></li>
+          <li><span>Ensure the HDMI lead in the pulpit is plugged in</span></li>
+          <li><span>Select <strong>2</strong> on the video switch</span></li>
+          <li><span>Unmute <strong>STE1</strong></span></li>
+        </ol>
+
+        <hr class="divider">
+
+        <h3 style="font-family:'Libre Baskerville',serif; font-size:0.95rem; margin-bottom:10px; color:var(--ink);">
+          Powering Off Video</h3>
+        <ol class="steps">
+          <li><span>Press the <strong>Standby</strong> button twice on the projector remote</span></li>
+          <li><span>Press the <strong>Up</strong> button on the screen remote to fold the screen away</span></li>
+        </ol>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:14px;">
+          <div style="flex:1; min-width:200px;">
+            <img src="images/ScreenRemote.png" alt="Screen remote"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Screen Remote</p>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <img src="images/ProjectorRemote.png" alt="Projector remote"
+              style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Projector Remote</p>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <img src="images/VideoSwitch.png" alt="Video Switch" style="width:100%; border-radius:6px; display:block;">
+            <p style="font-size:0.8rem; color:var(--ink-soft); text-align:center; margin-top:6px;">Video Switch</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Power Off -->
+      <div class="section-card" id="switching-off">
+        <div class="section-header">
+          <span class="icon">⏻</span>
+          <h2>Power Off</h2>
+        </div>
+        <div class="section-body">
+          <ol class="steps">
+            <li><span>Turn off all plugs in the cupboard <strong>except those marked with red tape</strong></span></li>
+            <li><span>Shut down the laptop</span></li>
+            <li><span>Turn off the monitor</span></li>
+          </ol>
+          <div class="img-placeholder">
+            <span class="ph-icon">📷</span>
+            <p>Add a photo here</p>
+            <small>e.g. the plugs inside the cupboard with red-taped ones highlighted</small>
+          </div>
+        </div>
+      </div>
+
+  </main>
+
+  <footer>
+    Media Team Reference Guide
+  </footer>
+
+</body>
+
+</html>
